@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise 💌</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+text-align:center;
+margin:0;
+padding:0;
+}
+
+/* Pages */
+.page{
+display:none;
+padding:40px;
+}
+
+.active{
+display:block;
+}
+
+/* Envelope / Book */
+.envelope{
+width:220px;
+height:150px;
+background:#ff4d6d;
+margin:100px auto;
+position:relative;
+border-radius:10px;
+cursor:pointer;
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+top:-70px;
+left:0;
+width:0;
+height:0;
+border-left:110px solid transparent;
+border-right:110px solid transparent;
+border-bottom:70px solid #ff4d6d;
+}
+
+.password-box{
+margin-top:20px;
+}
+
+input{
+padding:10px;
+border-radius:10px;
+border:none;
+width:200px;
+text-align:center;
+}
+
+button{
+padding:10px 20px;
+margin-top:15px;
+border:none;
+border-radius:20px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#e63950;
+}
+
+.heart{
+font-size:30px;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+.error{
+color:red;
+font-weight:bold;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 Envelope + Password -->
+<div id="page1" class="page active">
+<div class="envelope" onclick="showPassword()"></div>
+
+<div id="passwordSection" style="display:none;">
+<h3>Enter Password 💌</h3>
+<input type="password" id="passwordInput" placeholder="Enter Password">
+<br>
+<button onclick="checkPassword()">Open</button>
+<p id="wrongPass" class="error"></p>
+</div>
+</div>
+
+<!-- PAGE 2 Valentine Message -->
+<div id="page2" class="page">
+<h1>❤️ HAPPY VALENTINE'S DAY ❤️</h1>
+<h3>From ur Papu to my Kanda</h3>
+<button onclick="nextPage(3)">Open Next Message</button>
+</div>
+
+<!-- PAGE 3 Love Message -->
+<div id="page3" class="page">
+<h2>
+You are my safest place 💖<br><br>
+My sugarbunch (happiness) 🍬<br><br>
+My favorite person 💕<br><br>
+I love you choo much ❤️❤️❤️<br><br>
+I miss you everyday 💗
+</h2>
+
+<div class="heart">❤️</div>
+<br>
+<button onclick="nextPage(4)">Continue</button>
+</div>
+
+<!-- PAGE 4 Game Page -->
+<div id="page4" class="page">
+<h2>🎮 You Have One Game</h2>
+<p>Game loading... (You can add game later if you want 😉)</p>
+<button onclick="nextPage(5)">Go to Final Question</button>
+</div>
+
+<!-- PAGE 5 Questionnaire -->
+<div id="page5" class="page">
+<h2>Will You Be My Valentine? 💘</h2>
+
+<button onclick="yesClicked()">YES 💖</button>
+<button onclick="noClicked()">NO ❌</button>
+
+<p id="finalMsg"></p>
+</div>
+
+<script>
+const correctPassword = "MINE123"; // CHANGE PASSWORD HERE
+
+function showPassword(){
+document.getElementById("passwordSection").style.display="block";
+}
+
+function checkPassword(){
+let entered = document.getElementById("passwordInput").value;
+
+if(entered === correctPassword){
+nextPage(2);
+}
+else{
+document.getElementById("wrongPass").innerText="Wrong Password 😜";
+}
+}
+
+function nextPage(pageNumber){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("page"+pageNumber).classList.add("active");
+}
+
+function yesClicked(){
+document.getElementById("finalMsg").innerHTML="Yayyy 💖 I Love You So Much 😘";
+}
+
+function noClicked(){
+document.getElementById("finalMsg").innerHTML="Error ❌ — You Are Already Mine 😏❤️";
+}
+</script>
+
+</body>
+</html>
